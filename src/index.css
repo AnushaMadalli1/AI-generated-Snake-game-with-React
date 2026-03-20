@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-pink: #ff00ff;
+  --color-neon-cyan: #00ffff;
+  --color-neon-lime: #39ff14;
+  --color-neon-purple: #bc13fe;
+  
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-zinc-950 text-zinc-100 font-sans selection:bg-neon-cyan/30;
+  }
+}
+
+@layer components {
+  .neon-border-pink {
+    @apply border border-neon-pink shadow-[0_0_10px_rgba(255,0,255,0.5),inset_0_0_5px_rgba(255,0,255,0.2)];
+  }
+  
+  .neon-border-cyan {
+    @apply border border-neon-cyan shadow-[0_0_10px_rgba(0,255,255,0.5),inset_0_0_5px_rgba(0,255,255,0.2)];
+  }
+
+  .neon-text-pink {
+    @apply text-neon-pink drop-shadow-[0_0_5px_rgba(255,0,255,0.8)];
+  }
+
+  .neon-text-cyan {
+    @apply text-neon-cyan drop-shadow-[0_0_5px_rgba(0,255,255,0.8)];
+  }
+
+  .neon-text-lime {
+    @apply text-neon-lime drop-shadow-[0_0_5px_rgba(57,255,20,0.8)];
+  }
+}
+
+/* Custom scrollbar for neon look */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-zinc-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neon-purple/50 rounded-full hover:bg-neon-purple;
+}
